@@ -1,0 +1,57 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        xmlns:dtbh="using:C42.DataTable">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- Search the text box with the "clear" button -->
+    <Style Selector="TextBox.Search /template/ TextBox#PART_TextBox">
+        <Setter Property="InnerRightContent">
+            <Template>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="&#xE8BB;"
+                            Classes="Flat"
+                            FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                            Command="{Binding $parent[TextBox].Clear}"
+                            IsHitTestVisible="False" />
+                </StackPanel>
+            </Template>
+        </Setter>
+    </Style>
+
+    <!-- TabControl header font sizes -->
+    <Style Selector="TabControl.Small > TabItem > TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style Selector="TabControl.Medium > TabItem > TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style Selector="TabControl.Large > TabItem > TextBlock">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <!-- ComboBox without DropDown button -->
+    <Style Selector="ui|FAComboBox.NoDropDown /template/ ui|FAFontIcon#DropDownGlyph">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="ui|FAComboBox.NoDropDown /template/ Grid#LayoutRoot">
+        <Setter Property="dtbh:SettingsBehavior.ColumnDefinitions">
+            <ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </ColumnDefinitions>
+        </Setter>
+    </Style>
+</Styles>

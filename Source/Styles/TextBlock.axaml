@@ -1,0 +1,63 @@
+<Styles xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.PreviewWith>
+        <StackPanel>
+            <TextBlock Classes="PageTitleStyle">PageTitleStyle</TextBlock>
+            <TextBlock Classes="BodyTextStyle">BodyTextStyle</TextBlock>
+            <TextBlock Classes="ListTitleStyle">ListTitleStyle</TextBlock>
+            <TextBlock Classes="ListSubTitleStyle">ListSubTitleStyle</TextBlock>
+            <TextBlock Classes="DetailSubTitleStyle">DetailSubTitleStyle</TextBlock>
+            <TextBlock Classes="DetailBodyBaseMediumStyle">DetailBodyBaseMediumStyle</TextBlock>
+            <TextBlock Classes="DetailBodyStyle">DetailBodyStyle</TextBlock>
+        </StackPanel>
+    </Design.PreviewWith>
+
+    <!--Common texts-->
+    <Style Selector="TextBlock.PageTitleStyle">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="FontSize" Value="{StaticResource LargeFontSize}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+
+    <Style Selector="TextBlock.BodyTextStyle">
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{StaticResource MediumFontSize}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!--MasterDetail TextBlock Styles-->
+    <Style Selector="TextBlock.ListTitleStyle">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style Selector="TextBlock.ListSubTitleStyle">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style Selector="TextBlock.DetailSubTitleStyle">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+    </Style>
+
+    <Style Selector="TextBlock.DetailBodyBaseMediumStyle">
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.DetailBodyStyle">
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+</Styles>

@@ -1,0 +1,167 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="using:FluentAvalonia.UI.Controls">
+
+    <ControlTheme x:Key="{x:Type DataGridColumnHeader}" TargetType="DataGridColumnHeader">
+        <Setter Property="Foreground" Value="{DynamicResource DataGridColumnHeaderForegroundBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DataGridColumnHeaderBackgroundBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="SeparatorBrush" Value="{DynamicResource DataGridGridLinesBrush}" />
+        <Setter Property="Padding" Value="12,0,0,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="ContextFlyout" Value="{x:Null}" />
+        <Style Selector="^.MenuVisible">
+            <Setter Property="ContextFlyout">
+                <Flyout>
+                    <Grid Margin="-12,-8">
+                        <ItemsControl ItemsSource="{Binding $parent[DataGrid].Columns}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="DataGridColumn">
+                                    <MenuItem StaysOpenOnClick="True">
+                                        <MenuItem.Header>
+                                            <CheckBox HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Center"
+                                                      Margin="-30,0,0,0"
+                                                      Content="{Binding Header}"
+                                                      IsChecked="{Binding IsVisible, Mode=TwoWay}" />
+                                        </MenuItem.Header>
+                                    </MenuItem>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Flyout>
+            </Setter>
+        </Style>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="HeaderBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid Name="PART_ColumnHeaderRoot" ColumnDefinitions="*,Auto">
+                        <Panel Margin="{TemplateBinding Padding}"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto"
+                                                      MinWidth="{DynamicResource DataGridSortIconMinWidth}" />
+                                    <ColumnDefinition Width="Auto"
+                                                      MinWidth="{DynamicResource DataGridSortIconMinWidth}" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentPresenter x:Name="PART_ContentPresenter"
+                                                  Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                                <ui:FAFontIcon Name="SortIcon"
+                                             Grid.Column="1"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center"
+                                             FontSize="18"
+                                             FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                                             IsVisible="False"/>
+
+                                <Button Name="FilterButton"
+                                        Classes="ColumnHeaderFlat"
+                                        Grid.Column="2"
+                                        IsVisible="{Binding Tag,
+                                                    RelativeSource={RelativeSource TemplatedParent},
+                                                    Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <ui:FAFontIcon Name="FilterIcon"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            FontSize="18"
+                                            FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                                            Glyph="&#xE71C;"/>
+                                        <Button.Flyout>
+                                            <Flyout Placement="Bottom">
+                                                <Border Margin="-12,-6" MinWidth="260">
+                                                    <ContentControl
+                                                        Content="{Binding Tag,
+                                                        RelativeSource={RelativeSource TemplatedParent}}"
+                                                        ContentTemplate="{StaticResource FilterTemplate}"/>
+                                                </Border>
+                                            </Flyout>
+                                        </Button.Flyout>
+                                </Button>
+                            </Grid>
+                        </Panel>
+
+                        <Rectangle Name="VerticalSeparator"
+                                   Grid.Column="1"
+                                   Width="1"
+                                   VerticalAlignment="Stretch"
+                                   Fill="{TemplateBinding SeparatorBrush}"
+                                   IsVisible="{TemplateBinding AreSeparatorsVisible}" />
+
+                        <Grid Grid.Column="0" x:Name="FocusVisual" IsHitTestVisible="False"
+                              IsVisible="False">
+                            <Rectangle x:Name="FocusVisualPrimary"
+                                       HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch"
+                                       Fill="Transparent"
+                                       IsHitTestVisible="False"
+                                       Stroke="{DynamicResource DataGridCellFocusVisualPrimaryBrush}"
+                                       StrokeThickness="2" />
+                            <Rectangle x:Name="FocusVisualSecondary"
+                                       Margin="2"
+                                       HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch"
+                                       Fill="Transparent"
+                                       IsHitTestVisible="False"
+                                       Stroke="{DynamicResource DataGridCellFocusVisualSecondaryBrush}"
+                                       StrokeThickness="1" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:focus-visible /template/ Grid#FocusVisual">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Grid#PART_ColumnHeaderRoot">
+            <Setter Property="Background" Value="{DynamicResource DataGridColumnHeaderHoveredBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Grid#PART_ColumnHeaderRoot">
+            <Setter Property="Background" Value="{DynamicResource DataGridColumnHeaderPressedBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:dragIndicator">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
+        <Style Selector="^:sortascending /template/ ui|FAFontIcon#SortIcon">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Glyph" Value="&#xE110;" />
+        </Style>
+
+        <Style Selector="^:sortdescending /template/ ui|FAFontIcon#SortIcon">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Glyph" Value="&#xE74B;" />
+        </Style>
+
+        <Style Selector="^ /template/ Button#FilterButton">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Opacity" Value="0"/>
+        </Style>
+
+        <Style Selector="^ /template/ Button#FilterButton.has-filter">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Button#FilterButton">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

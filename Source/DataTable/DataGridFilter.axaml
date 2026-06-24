@@ -1,0 +1,87 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="using:FluentAvalonia.UI.Controls"
+                    xmlns:vm="using:C42.Filters"
+                    xmlns:bh="using:C42.DataTable">
+
+    <DataTemplate x:Key="FilterTemplate" DataType="vm:ColumnFilterState">
+        <StackPanel Spacing="12" Orientation="Vertical">
+            <!-- список условий -->
+            <ItemsControl ItemsSource="{Binding Conditions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:FilterCondition">
+                        <Grid ColumnDefinitions="38,Auto,Auto,Auto,12" ColumnSpacing="4">
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding LogicalOperator, Converter={StaticResource EnumToSymbolConverter}}"
+                                       ToolTip.Tip="{Binding LogicalOperator, Converter={StaticResource EnumToTooltipConverter}}"
+                                       HorizontalAlignment="Center"/>
+                            <ui:FAComboBox Grid.Column="1"
+                                           Classes="NoDropDown"
+                                           Width="40"
+                                           ItemsSource="{Binding Operators}"
+                                           SelectedItem="{Binding Operator}">
+                                <ui:FAComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ., Converter={StaticResource EnumToSymbolConverter}}"
+                                                   ToolTip.Tip="{Binding ., Converter={StaticResource EnumToTooltipConverter}}"
+                                                   FontSize="16" />
+                                    </DataTemplate>
+                                </ui:FAComboBox.ItemTemplate>
+                            </ui:FAComboBox>
+                            <!-- значение -->
+                            <ContentPresenter Grid.Column="2"
+                                              Width="{StaticResource FilterConditionControlWidth}"
+                                              Content="{Binding ConditionControl}" />
+                            <!-- удалить -->
+                            <Button Grid.Column="3"
+                                    Height="36"
+                                    ToolTip.Tip="Удалить"
+                                    Command="{Binding RemoveCommand}">
+                                <Button.Content>
+                                    <ui:FASymbolIcon Symbol="Clear" />
+                                </Button.Content>
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <!-- кнопки -->
+            <StackPanel Orientation="Horizontal"
+                        Spacing="6"
+                        Margin="0 12 12 0"
+                        HorizontalAlignment="Right">
+                <Button ToolTip.Tip="Добавить с условием 'И'"
+                        Command="{Binding AddAndConditionCommand}">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="И"/>
+                            <ui:FASymbolIcon Symbol="Add" FontSize="20" />
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button ToolTip.Tip="Добавить с условием 'ИЛИ'"
+                        Command="{Binding AddOrConditionCommand}">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ИЛИ"/>
+                            <ui:FASymbolIcon Symbol="Add" FontSize="20" />
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button ToolTip.Tip="Сбросить"
+                        Command="{Binding ResetCommand}">
+                    <Button.Content>
+                        <ui:FASymbolIcon Symbol="Delete" FontSize="20" />
+                    </Button.Content>
+                </Button>
+                <Button ToolTip.Tip="Применить"
+                        Command="{Binding ApplyCommand}"
+                        bh:FlyoutCloseBehavior.CloseOnClick="True">
+                    <Button.Content>
+                        <ui:FASymbolIcon Symbol="Accept" FontSize="20" />
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

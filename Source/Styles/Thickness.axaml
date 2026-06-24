@@ -1,0 +1,52 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <!--Large size margins-->
+        <Thickness x:Key="LargeTopMargin">0, 36, 0, 0</Thickness>
+        <!--Medium size margins-->
+        <Thickness x:Key="MediumLeftMargin">24, 0, 0, 0</Thickness>
+        <Thickness x:Key="MediumLeftTopMargin">24, 24, 0, 0</Thickness>
+        <Thickness x:Key="MediumLeftRightMargin">24, 0, 24, 0</Thickness>
+        <Thickness x:Key="MediumLeftTopRightBottomMargin">24, 24, 24, 24</Thickness>
+        <Thickness x:Key="MediumLeftTopRightMargin">24, 24, 24, 0</Thickness>
+        <Thickness x:Key="MediumTopMargin">0, 24, 0, 0</Thickness>
+        <Thickness x:Key="MediumTopBottomMargin">0, 24, 0, 24</Thickness>
+        <Thickness x:Key="MediumRightMargin">0, 0, 24, 0</Thickness>
+        <Thickness x:Key="MediumBottomMargin">0, 0, 0, 24</Thickness>
+        <!--Small size margins-->
+        <Thickness x:Key="SmallLeftMargin">16, 0, 0, 0</Thickness>
+        <Thickness x:Key="SmallLeftTopMargin">16, 16, 0, 0</Thickness>
+        <Thickness x:Key="SmallLeftRightMargin">16, 0, 16, 0</Thickness>
+        <Thickness x:Key="SmallLeftTopRightBottomMargin">16, 16, 16, 16</Thickness>
+        <Thickness x:Key="SmallLeftTopRightMargin">16, 16, 16, 0</Thickness>
+        <Thickness x:Key="SmallTopMargin">0, 16, 0, 0</Thickness>
+        <Thickness x:Key="SmallTopRightBottomMargin">0, 16, 16, 16</Thickness>
+        <Thickness x:Key="SmallTopBottomMargin">0, 16, 0, 16</Thickness>
+        <Thickness x:Key="SmallRightMargin">0, 0, 16, 0</Thickness>
+        <!--Extra Small size margins-->
+        <Thickness x:Key="XSmallLeftMargin">8, 0, 0, 0</Thickness>
+        <Thickness x:Key="XSmallRightMargin">0, 0, 8, 0</Thickness>
+        <Thickness x:Key="XSmallLeftTopRightBottomMargin">8, 8, 8, 8</Thickness>
+        <Thickness x:Key="XSmallTopMargin">0, 8, 0, 0</Thickness>
+        <Thickness x:Key="XSmallTopBottomMargin">0, 8, 0, 8</Thickness>
+        <!--Extra Extra Small size margins-->
+        <Thickness x:Key="XXSmallTopMargin">0, 4, 0, 0</Thickness>
+        <Thickness x:Key="XXSmallTopRightBottomMargin">0, 4, 4, 4</Thickness>
+        <!--MasterDetail size margins-->
+        <Thickness x:Key="DetailPageMargin">52, 44, 52, 0</Thickness>
+        <!--TitleHeader size margins-->
+        <Thickness x:Key="TitleHeaderMargin">40, 44, 0, 0</Thickness>
+
+        <!-- Spacings -->
+        <x:Double x:Key="LargeSpacing">36</x:Double>
+        <x:Double x:Key="MediumSpacing">24</x:Double>
+        <x:Double x:Key="SmallSpacing">16</x:Double>
+        <x:Double x:Key="XSmallSpacing">8</x:Double>
+        <x:Double x:Key="XXSmallSpacing">4</x:Double>
+
+        <!-- NavigationView header margin -->
+        <Thickness x:Key="NavigationViewHeaderMargin">8, 4</Thickness>
+    </Styles.Resources>
+</Styles>

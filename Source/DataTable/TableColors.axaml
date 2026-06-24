@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key='Default'>
+            <SolidColorBrush x:Key='EvenRowColorLevel1'>#FFE6E3E3</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel2'>#FFE6E3FF</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel3'>#FFE6FFE3</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key='Light'>
+            <SolidColorBrush x:Key='EvenRowColorLevel1'>#FFE6E3E3</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel2'>#FFE6E3FF</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel3'>#FFE6FFE3</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key='Dark'>
+            <SolidColorBrush x:Key='EvenRowColorLevel1'>#FF4D4949</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel2'>#FF4D4999</SolidColorBrush>
+            <SolidColorBrush x:Key='EvenRowColorLevel3'>#FF4D9949</SolidColorBrush>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
+

@@ -1,0 +1,41 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        xmlns:bh="clr-namespace:C42.Behaviors">
+
+    <!-- Text alignment in a cell -->
+    <Style Selector="DataGridCell.AlignLeft">
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+
+    <Style Selector="DataGridCell.AlignCenter">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="DataGridCell.AlignRight">
+        <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+
+    <Style Selector="DataGridCell.AlignStretch">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- Row colors -->
+    <Style>
+        <Style Selector="DataGrid.EvenRowBackgroundColorLevel1 DataGridRow:nth-child(even)">
+            <Setter Property="Background" Value="{DynamicResource EvenRowColorLevel1}" />
+        </Style>
+    </Style>
+
+    <Style>
+        <Style Selector="DataGrid.EvenRowBackgroundColorLevel2 DataGridRow:nth-child(even)">
+            <Setter Property="Background" Value="{DynamicResource EvenRowColorLevel2}" />
+        </Style>
+    </Style>
+
+    <Style>
+        <Style Selector="DataGrid.EvenRowBackgroundColorLevel3 DataGridRow:nth-child(even)">
+            <Setter Property="Background" Value="{DynamicResource EvenRowColorLevel3}" />
+        </Style>
+    </Style>
+</Styles>

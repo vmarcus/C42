@@ -1,0 +1,119 @@
+﻿<UserControl x:Class="C42.Views.ShellView"
+             x:DataType="vm:ShellViewModel"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:C42.ViewModels"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:tb="using:C42.Toolbar"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+
+    <Design.PreviewWith>
+        <Border Padding="20">
+        </Border>
+    </Design.PreviewWith>
+
+    <UserControl.Styles>
+        <Style Selector="tb|ToolbarRegionControl">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="tb:ToolbarButtonItem">
+            <Button
+                Margin="2"
+                Padding="12,4"
+                Content="{Binding Icon}"
+                Command="{Binding Command}"
+                IsEnabled="{Binding IsEnabled}"
+                IsVisible="{Binding IsVisible}"
+                Theme="{DynamicResource ToolButtonNormalStyle}"
+                ToolTip.Tip="{Binding Tooltip}"
+                WindowDecorationProperties.ElementRole="User"/>
+        </DataTemplate>
+        <DataTemplate x:DataType="tb:ToolbarComboBoxItem">
+            <ui:FAComboBox MinWidth="160"
+                           VerticalAlignment="Center"
+                           ItemsSource="{Binding ItemsSource}"
+                           SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                           SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+                           IsEditable="False"
+                           IsTextSearchEnabled="True"
+                           WindowDecorationProperties.ElementRole="User"
+                           ToolTip.Tip="{Binding Tooltip}" />
+        </DataTemplate>
+        <DataTemplate x:DataType="tb:ToolbarSeparatorItem">
+            <Separator Width="8"/>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid Name="TitleBarHost"
+              Margin="6 0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="4"
+              Background="{Binding TitleBarColor}"
+              WindowDecorationProperties.ElementRole="TitleBar">
+            <DockPanel Grid.Column="0" Margin="100 2 180 0">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="6">
+                    <Image Margin="0 6 6 6"
+                           IsHitTestVisible="False"
+                           Source="/Assets/avalonia-logo.ico"
+                           Width="18" Height="18"
+                           Name="WindowIcon"
+                           RenderOptions.BitmapInterpolationMode="HighQuality">
+                        <Image.IsVisible>
+                            <OnPlatform Default="False">
+                                <On Options="Windows" Content="True" />
+                            </OnPlatform>
+                        </Image.IsVisible>
+                    </Image>
+                    <TextBlock Text="{Binding Title, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+                               FontSize="14"
+                               IsHitTestVisible="False"
+                               VerticalAlignment="Center">
+                        <TextBlock.IsVisible>
+                            <OnPlatform Default="False">
+                                <On Options="Windows" Content="True" />
+                            </OnPlatform>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
+                </StackPanel>
+                <Border DockPanel.Dock="Top" Height="42"
+                        Margin="40 0 0 0">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                            <tb:ToolbarRegionControl ItemsSource="{Binding Toolbar.Navigation.Items}" />
+                            <tb:ToolbarRegionControl ItemsSource="{Binding Toolbar.Main.Items}" />
+                            <tb:ToolbarRegionControl ItemsSource="{Binding Toolbar.Contextual.Items}" />
+                        </StackPanel>
+                        <TextBlock
+                            Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Text="Toolbar Composition Demo" />
+                        <tb:ToolbarRegionControl Grid.Column="2" ItemsSource="{Binding Toolbar.Status.Items}" />
+                    </Grid>
+                </Border>
+            </DockPanel>
+        </Grid>
+        <ui:FANavigationView Name="NavView" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                             Classes="app-nav"
+                             MenuItemsSource="{Binding NavigationViewMenuItems}"
+                             FooterMenuItemsSource="{Binding NavigationViewFooterItems}"
+                             SelectedItem="{Binding SelectedNavigationItem, Mode=OneWay}"
+                             PaneDisplayMode="LeftMinimal"
+                             IsBackButtonVisible="True"
+                             IsBackEnabled="{Binding #NavFrame.CanGoBack}"
+                             IsSettingsVisible="False"
+                             WindowDecorationProperties.ElementRole="User">
+            <ui:FAFrame Name="NavFrame" Padding="12"/>
+        </ui:FANavigationView>
+    </Grid>
+</UserControl>

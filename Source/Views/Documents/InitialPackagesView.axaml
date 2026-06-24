@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="C42.Views.InitialPackagesView"
+             x:DataType="vm:InitialPackagesViewModel"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:C42.ViewModels"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:bh="using:C42.DataTable"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+
+    <Grid>
+        <DataGrid Grid.Row="0" x:Name="InitialGrid"
+                  Classes="EvenRowBackgroundColorLevel2"
+                  Tag="{Binding State}"
+                  bh:GridFeatures.Features="Paging, CellValueCopy"
+                  bh:GridFeatures.Options="{Binding Options}"
+                  SelectedItem="{Binding SelectedRow}">
+        </DataGrid>
+        <Grid Grid.Row="0" Background="Transparent"
+              IsVisible="{Binding #InitialGrid.(bh:PagingBehavior.IsLoading)}"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch">
+            <ui:FAProgressRing IsActive="{Binding #InitialGrid.(bh:PagingBehavior.IsLoading)}"
+                             Width="60"
+                             Height="60"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</UserControl>
+

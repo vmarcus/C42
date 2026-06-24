@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="C42.Views.DocumentsView"
+             x:DataType="vm:DocumentsViewModel"
+             xmlns:vm="using:C42.ViewModels"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:vw="using:C42.Views"
+             xmlns:bh="using:C42.DataTable">
+
+    <Grid RowDefinitions="2*, 4, *">
+        <DataGrid Grid.Row="0" x:Name="DocumentsGrid"
+                  Classes="EvenRowBackgroundColorLevel1"
+                  Tag="{Binding State}"
+                  bh:GridFeatures.Features="Paging, Filtering, Sorting, Composition, CellValueCopy"
+                  bh:GridFeatures.Options="{Binding Options}"
+                  SelectedItem="{Binding SelectedRow}">
+        </DataGrid>
+        <Grid Grid.Row="0" Background="Transparent"
+              IsVisible="{Binding #DocumentsGrid.(bh:PagingBehavior.IsLoading)}"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch">
+            <ui:FAProgressRing IsActive="{Binding #DocumentsGrid.(bh:PagingBehavior.IsLoading)}"
+                               Width="60"
+                               Height="60"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+        </Grid>
+        <GridSplitter Grid.Row="1" ResizeDirection="Rows" />
+        <TabControl Grid.Row="2" Classes="Large">
+            <TabItem Header="Прием">
+                <vw:InitialPackagesView/>
+            </TabItem>
+            <TabItem Header="Сдача">
+            </TabItem>
+            <TabItem Header="Операции">
+            </TabItem>
+            <TabItem Header="Ордера">
+            </TabItem>
+            <TabItem Header="Персонал">
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
+

@@ -1,0 +1,10 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dt="using:C42.DataTable"
+                    xmlns:fl="using:C42.Filters">
+
+    <dt:FeatureConverter x:Key="FeatureConverter" />
+    <fl:EnumToSymbolConverter x:Key="EnumToSymbolConverter"/>
+    <fl:EnumToTooltipConverter x:Key="EnumToTooltipConverter"/>
+</ResourceDictionary>
+

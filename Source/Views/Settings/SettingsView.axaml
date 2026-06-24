@@ -1,0 +1,42 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="C42.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:vm="using:C42.ViewModels"
+             xmlns:views="clr-namespace:C42.Views">
+
+    <UserControl.Resources>
+        <ui:FAFontIconSource x:Key="PuzzleIcon" Glyph="&#xEA86;" FontFamily="{DynamicResource SymbolThemeFontFamily}"/>
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto, *">
+        <StackPanel Orientation="Vertical"
+                    Margin="0 24"
+                    Width="1200"
+                    HorizontalAlignment="Center">
+            <ui:FASettingsExpander Name="AppearanceSettings" Header="Внешний вид"
+                                   Description="Темы оформления и выбор цвета"
+                                   IconSource="{StaticResource PuzzleIcon}">
+                <ui:FASettingsExpander.Footer>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Тема оформления" VerticalAlignment="Center"/>
+                        <ComboBox
+                            SelectedItem="{Binding CurrentAppTheme}"
+                            ItemsSource="{Binding AppThemes}"
+                            Margin="{StaticResource SmallLeftRightMargin}"
+                            MinWidth="150">
+                        </ComboBox>
+                    </StackPanel>
+                </ui:FASettingsExpander.Footer>
+                <ui:FASettingsExpanderItem>
+                    <views:AccentColorView/>
+                </ui:FASettingsExpanderItem>
+            </ui:FASettingsExpander>
+        </StackPanel>
+    </Grid>
+</UserControl>
+
