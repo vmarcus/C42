@@ -14,7 +14,7 @@ public class Appearance
     public double WindowHeight { get; set; } = 800;
     public WindowState WindowState { get; set; } = WindowState.Normal;
     public string? Theme { get; set; } = "Default";
-    public string AccentColor { get; set; } = "#FF0078D7";
+    public Dictionary<string, string?> AccentColor { get; set; } = new() {{ "Default", "#FF0078D7" }};
     public Dictionary<string, List<GridColumn>> GridColumns { get; set; } = [];
 }
 

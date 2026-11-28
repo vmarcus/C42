@@ -3,9 +3,9 @@ using C42.Views;
 
 namespace C42.Views;
 
-public partial class AccentColorView : ViewBase<AccentColorViewModel>
+public partial class ColorsView : ViewBase<ColorsViewModel>
 {
-    public AccentColorView()
+    public ColorsView()
     {
         InitializeComponent();
     }

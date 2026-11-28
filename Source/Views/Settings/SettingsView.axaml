@@ -33,7 +33,7 @@
                     </StackPanel>
                 </ui:FASettingsExpander.Footer>
                 <ui:FASettingsExpanderItem>
-                    <views:AccentColorView/>
+                    <views:ColorsView/>
                 </ui:FASettingsExpanderItem>
             </ui:FASettingsExpander>
         </StackPanel>

@@ -53,8 +53,8 @@ public static class ApplicationServices
             .AddSingleton<IShellNavigationItemsProvider, ShellNavigationItemsProvider>()
             .AddSingleton<IForkService, ForkService>()
             .AddSingleton<ITitleBarBrushProvider, TitleBarBrushProvider>()
-            .AddSingleton<IAccentColorService, AccentColorService>()
-            .AddSingleton<IPredefinedAccentColorsProvider, PredefinedAccentColorsProvider>()
+            .AddSingleton<IApplicationThemeService, ApplicationThemeService>()
+            .AddSingleton<IPredefinedColorsProvider, PredefinedColorsProvider>()
             .AddSingleton<IPreviewDataProvider, PreviewDataProvider>()
             // ViewModels
             .AddSingleton<MainWindowViewModel>()
@@ -63,7 +63,7 @@ public static class ApplicationServices
             .AddTransient<DocumentsViewModel>()
             .AddTransient<InitialPackagesViewModel>()
             .AddTransient<SettingsViewModel>()
-            .AddTransient<AccentColorViewModel>();
+            .AddTransient<ColorsViewModel>();
 
         return services;
     }

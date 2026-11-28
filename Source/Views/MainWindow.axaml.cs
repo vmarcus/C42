@@ -4,12 +4,12 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using C42.Options;
 using C42.ViewModels;
+using C42.Services;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
 using FluentAvalonia.Styling;
@@ -22,11 +22,14 @@ public partial class MainWindow : FAAppWindow
 {
     private MainWindowViewModel? ViewModel { get; set; }
     private readonly IWritableOptions<LocalSettings> _options;
-    private readonly Appearance _appearance;
+    private readonly IApplicationThemeService _themeService;
+    private Appearance _appearance;
 
     public MainWindow()
     {
         _options = Ioc.Default.GetRequiredService<IWritableOptions<LocalSettings>>();
+        _themeService = Ioc.Default.GetRequiredService<IApplicationThemeService>();
+
         _appearance = _options.Value.Appearance;
 
         ViewModel = Ioc.Default.GetRequiredService<MainWindowViewModel>();
@@ -34,33 +37,12 @@ public partial class MainWindow : FAAppWindow
 
         ExtendClientAreaToDecorationsHint = true;
         TitleBar.ExtendsContentIntoTitleBar = true;
-        Application.Current?.ActualThemeVariantChanged += OnActualThemeVariantChanged;
-        // set theme
-        RequestedThemeVariant = Helpers.Theme.GetThemeVariant(_appearance.Theme);
-        // set accent color
-        var faTheme = Application.Current!.Styles[0] as FluentAvaloniaTheme;
-        if (Color.TryParse(_appearance.AccentColor, out var color))
-            faTheme!.CustomAccentColor = color;
 
         InitializeComponent();
 
         if (!App.IsFork) SetTrayIcon();
     }
 
-    private void OnActualThemeVariantChanged(object? sender, EventArgs e)
-    {
-        if (!IsWindows11) return;
-
-        if (ActualThemeVariant != FluentAvaloniaTheme.HighContrastTheme)
-        {
-            Dispatcher.UIThread.Post(TryEnableMicaEffect);
-        }
-        else
-        {
-            ClearValue(BackgroundProperty);
-            ClearValue(TransparencyBackgroundFallbackProperty);
-        }
-    }
 
     protected override void OnOpened(EventArgs e)
     {
@@ -69,6 +51,7 @@ public partial class MainWindow : FAAppWindow
             Hide();
             App.RunMinimized = false;
         }
+
         base.OnOpened(e);
 
         if (App.IsFork && _appearance.WindowState == WindowState.Normal)
@@ -79,10 +62,12 @@ public partial class MainWindow : FAAppWindow
         Height = _appearance.WindowHeight;
         WindowState = _appearance.WindowState;
 
+        _themeService.UpdateTheme();
+
         var thm = ActualThemeVariant;
         if (IsWindows11 && thm != FluentAvaloniaTheme.HighContrastTheme)
         {
-            Dispatcher.UIThread.Post(TryEnableMicaEffect);
+            Dispatcher.UIThread.Post(_themeService.TryEnableMicaEffect);
         }
     }
 
@@ -94,6 +79,9 @@ public partial class MainWindow : FAAppWindow
 
     protected override void OnClosing(WindowClosingEventArgs e)
     {
+        // reread appearance settings
+        _appearance = _options.Value.Appearance;
+
         _appearance.WindowPositionLeft = Position.X;
         _appearance.WindowPositionTop = Position.Y;
         _appearance.WindowWidth = Width;
@@ -106,13 +94,8 @@ public partial class MainWindow : FAAppWindow
             e.Cancel = true;
             Hide();
         }
-        base.OnClosing(e);
-    }
 
-    private void TryEnableMicaEffect()
-    {
-        Background = Brushes.Transparent;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica];
+        base.OnClosing(e);
     }
 
     public async Task ShowErrorDialogAsync(string? header, string? content)
@@ -138,16 +121,18 @@ public partial class MainWindow : FAAppWindow
         {
             new TrayIcon
             {
-                Icon = new WindowIcon(new Bitmap(AssetLoader.Open(new Uri($"avares://{appName}/Assets/avalonia-logo.ico")))),
-                Command = new RelayCommand(ViewModel!.ShowWindow),
-                Menu = [
+                Icon = new WindowIcon(
+                    new Bitmap(AssetLoader.Open(new Uri($"avares://{appName}/Assets/avalonia-logo.ico")))),
+                Command = new RelayCommand(MainWindowViewModel.ShowWindow),
+                Menu =
+                [
                     new NativeMenuItem("Settings")
                     {
                         Command = new RelayCommand(ViewModel!.ShowSettings),
                     },
                     new NativeMenuItem("Exit")
                     {
-                        Command = new RelayCommand(ViewModel!.ExitApplication),
+                        Command = new RelayCommand(MainWindowViewModel.ExitApplication),
                     },
                 ]
             }

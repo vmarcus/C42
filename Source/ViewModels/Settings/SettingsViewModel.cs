@@ -23,7 +23,7 @@ public partial class SettingsViewModel : ViewModelBase
         {
             SetProperty(ref _currentAppTheme, value);
             var newTheme = Theme.GetThemeVariant(value);
-            App.Window!.RequestedThemeVariant = newTheme;
+            App.Window.RequestedThemeVariant = newTheme;
             _options.Update(opt => opt.Appearance.Theme = value);
         }
     }

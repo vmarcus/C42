@@ -10,7 +10,7 @@ namespace C42.ViewModels;
 public partial class MainWindowViewModel(INavigationService navigationService) : ViewModelBase
 {
     [RelayCommand]
-    public void ShowWindow()
+    public static void ShowWindow()
     {
         if (App.Window is not MainWindow window) return;
         if (window.IsVisible) return;
@@ -19,7 +19,7 @@ public partial class MainWindowViewModel(INavigationService navigationService) :
     }
 
     [RelayCommand]
-    public void ExitApplication()
+    public static void ExitApplication()
     {
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {

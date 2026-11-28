@@ -3,7 +3,7 @@ using Avalonia.Media;
 
 namespace C42.Services;
 
-public interface IPredefinedAccentColorsProvider
+public interface IPredefinedColorsProvider
 {
     IReadOnlyList<Color> GetColors();
 }
